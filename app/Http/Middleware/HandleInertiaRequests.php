@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Middleware;
 
 use Illuminate\Http\Request;
@@ -9,7 +10,7 @@ class HandleInertiaRequests extends Middleware
     public function share(Request $request): array
     {
         return [...parent::share($request),
-            'user' => $request->user()?->only('name','id'),
+            'user' => $request->user()?->only('name', 'id'),
             'notice' => fn () => $request->session()->get('notice'),
         ];
     }

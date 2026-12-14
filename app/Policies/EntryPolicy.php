@@ -1,0 +1,16 @@
+<?php
+namespace App\Policies;
+use App\Models\{User,Entry};
+
+class EntryPolicy
+{
+    public function update(User $user,Entry $entry): bool
+    {
+        return $entry->user_id===$user->id;
+    }
+
+    public function delete(User $user,Entry $entry): bool
+    {
+        return $this->update($user,$entry);
+    }
+}

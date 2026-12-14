@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Daybook | IT 110 project report</title>
+<style>
+@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;background:#ddd;color:#203930;font:10.8pt/1.45 Arial,sans-serif}section{width:210mm;min-height:297mm;margin:0 auto 10px;background:#fffdf6;padding:16mm;break-after:page}section:last-child{break-after:auto}h1,h2{font:normal 32pt Georgia;margin:12px 0}h1{font-size:52pt}h3{margin:19px 0 5px}p{margin:6px 0 11px}header{border-bottom:1px solid #bdada0;padding-bottom:10px;color:#a34426;letter-spacing:2px;font-weight:bold;font-size:9pt}table{border-collapse:collapse;width:100%;margin:12px 0;font-size:9.5pt}td,th{text-align:left;vertical-align:top;border-bottom:1px solid #cfcfc4;padding:8px}th{background:#234133;color:white}b,a{color:#973f27}img{width:100%}.lead{font:16pt/1.35 Georgia}aside{background:#f6e6ce;padding:12px;margin:13px 0}small{font-size:9pt}@media print{body{background:white}section{margin:0;print-color-adjust:exact}}
+section:nth-of-type(2){font-size:10pt;line-height:1.35}section:nth-of-type(2) h3{margin-top:12px}section:nth-of-type(4){font-size:10pt} section{padding:14mm}</style>
+<section><header>IT 110 &nbsp; / &nbsp; WEB SYSTEMS AND TECHNOLOGIES &nbsp; · &nbsp; 01</header>
+<h1>Daybook</h1><p class="lead">A day on the Agusan · An illustrated weather journal for Butuan City</p>
+<p><b>Group</b> [Members and section] &nbsp; <b>Repository</b> [Insert public or instructor-accessible URL]</p>
+<img src="desktop.png" alt="Daybook desktop story with morning demo forecasts">
+<p><small>Figure 1. Local Chromium capture with illustrative data, 1366 px viewport width.</small></p>
+<h3>Why follow a river through one day?</h3>
+<p>A commuter may remember a hot crossing or a sudden shower long after the forecast changes. Daybook pairs a personal note with the prediction available when it was saved. Open-Meteo supplies a time series for one place, making comparisons meaningful across the three chapters.</p>
+</section>
+<section><header>DAYBOOK &nbsp; / &nbsp; 02 &nbsp; · &nbsp; CORE DEVELOPMENT</header><h2>From forecast to memory</h2>
+<img style="float:right;width:41mm;margin:0 0 5mm 8mm" src="mobile.png" alt="Story at 390 pixels wide">
+<h3>01 &nbsp; First light</h3><p>At 6, 8 and 10 AM, the visitor follows the river’s morning routine and sees the temperature change from the first to the third reading.</p>
+<h3>02 &nbsp; High sun</h3><p>Noon, 2 PM and 4 PM put the heat beside the probability of rain. The visitor can check whether the two peak at the same hour.</p>
+<h3>03 &nbsp; Last crossing</h3><p>At 6, 8 and 10 PM the palette darkens. The final comparison returns to 6 AM, closing the story with a difference calculated from the data.</p>
+<h3>Request and response</h3><p>Laravel’s HTTP client requests hourly temperature and precipitation probability in Manila time. The service checks the dates, hours and numeric ranges. Inertia passes nine items to React. TypeScript defines the page contracts. Tailwind handles layout, Framer Motion transitions between chapters and Radix UI manages dialog focus.</p>
+<h3>Keeping an entry private</h3><p>Registration hashes the password. Login regenerates the session ID. Laravel uses a session cookie, database sessions and CSRF checks on writes. Logout invalidates the session and renews the CSRF token. Form Requests validate notes and account data. The ownership policy protects edits and deletions even if someone changes the URL.</p>
+<div style="clear:both"></div><h3>Database design and consistency</h3>
+<p>One user has many entries. Each entry belongs to one user through a cascading foreign key. A unique pair of user ID and hour key prevents duplicate saves. PostgreSQL JSONB holds the original forecast alongside a separate editable text note. A server lookup supplies the values and a query scoped to the signed-in user returns six entries per page.</p>
+<aside><b>Challenge</b> &nbsp; Replacing a saved prediction with a newer one could change the meaning of the note. Daybook preserves the first snapshot, labels revisions and keeps missing hours readable as archived entries.</aside>
+</section>
+<section><header>DAYBOOK &nbsp; / &nbsp; 03 &nbsp; · &nbsp; QUALITY ASSURANCE</header><h2>Verification record</h2>
+<p>PHP 8.4.27, Laravel 12.77, PostgreSQL 17 and Node 24. Six PHPUnit tests passed with 136 assertions. Browser checks used a local production asset build in headless Chromium.</p>
+<table><tr><th>Test ID</th><th>Feature</th><th>Input</th><th>Expected result</th><th>Actual result</th></tr>
+<tr><td>T01</td><td>Public story</td><td>Open / online</td><td>Render current forecast</td><td>Pass · Forecast label on all 8 benchmark visits</td></tr>
+<tr><td>T02</td><td>Guest guard</td><td>GET and POST /journal</td><td>Redirect to login</td><td>Pass · Both redirected</td></tr>
+<tr><td>T03</td><td>Account</td><td>Register, exit, wrong then correct password</td><td>Reject invalid credentials, allow correct ones</td><td>Pass · Error returned and valid session created</td></tr>
+<tr><td>T04</td><td>CRUD</td><td>Save 6 AM, read, edit and delete</td><td>Persist changes and remove entry</td><td>Pass · Updated text seen, list empty after delete</td></tr>
+<tr><td>T05</td><td>Isolation</td><td>Second user lists, edits and deletes first user’s entry</td><td>Empty list and two 403s</td><td>Pass · Both writes denied</td></tr>
+<tr><td>T06</td><td>Validation</td><td>Whitespace, forged hour, duplicate</td><td>Reject all three</td><td>Pass · Field errors returned</td></tr>
+<tr><td>T07</td><td>Pagination</td><td>Save 9 demo hours</td><td>Six then three</td><td>Pass · 6 / 3 records</td></tr>
+<tr><td>T08</td><td>Cache</td><td>Two reads, advance 31 min, revise 28 to 29°C</td><td>Reuse first call, display revision</td><td>Pass · 28°C saved, 29°C current</td></tr>
+<tr><td>T09</td><td>Rate limit</td><td>Simulated 429 after expiry, next-day 503</td><td>Same-day backup then archive</td><td>Pass · Earlier forecast then archived snapshot</td></tr>
+<tr><td>T10</td><td>Fallback</td><td>Malformed response and failed connection</td><td>Serve sample series</td><td>Pass · Demo data, 9 hours</td></tr>
+<tr><td>T11</td><td>Responsive</td><td>1366, 390 and 320 px story</td><td>No horizontal overflow</td><td>Pass · All three widths fit</td></tr>
+<tr><td>T12</td><td>Offline SPA</td><td>Chapters, accounts and CRUD at 320 px</td><td>Keep original document</td><td>Pass · Window marker persisted</td></tr>
+</table><small>Failure and revision tests used Laravel HTTP fakes. Browser checks used seeded data for CRUD. Width checks emulate viewports, not physical devices.</small>
+</section>
+<section><header>DAYBOOK &nbsp; / &nbsp; 04 &nbsp; · &nbsp; PERFORMANCE AND CREDITS</header>
+<h2>What caching changed</h2>
+<p>A shared 30-minute cache reduces repeated requests for the same city and day while allowing revisions throughout the day. One cold visit per mode preceded three measured reloads. The table reports Chromium Navigation Timing loadEventEnd in milliseconds. It does not measure the end of React animation.</p>
+<table><tr><th>Mode</th><th>First visit</th><th>Run 1</th><th>Run 2</th><th>Run 3</th><th>Median reload</th></tr>
+<tr><td>Bypass cache</td><td>6,178</td><td>5,102.6</td><td>4,596.3</td><td>4,167.7</td><td>4,596.3</td></tr>
+<tr><td>Cache enabled</td><td>4,309.6</td><td>148.5</td><td>120.5</td><td>130.0</td><td>130.0</td></tr>
+<tr><td>Team before</td><td>___</td><td>___</td><td>___</td><td>___</td><td>___</td></tr>
+<tr><td>Team after</td><td>___</td><td>___</td><td>___</td><td>___</td><td>___</td></tr></table>
+<p><b>Interpretation</b> &nbsp; The median reload was 97.2% shorter in this environment. Cold requests still depend on the external network. Repeat on the presentation laptop using the README and record the date, browser and network here [details].</p>
+<h3>Preparing for a failed connection</h3>
+<p>A two-second connection limit initially triggered the sample fallback during testing. A six-second connection limit and nine-second total limit allowed the live benchmark to complete. On failure, refresh attempts pause for a minute. The service checks a same-day backup, then seeded or built-in data. Forced offline mode skips the API entirely.</p>
+<h3>Work distribution · complete before submission</h3>
+<table><tr><th>Role</th><th>Member</th><th>Actual contribution and commit</th></tr>
+<tr><td>Project and QA lead</td><td>[Name]</td><td>[Tests or fixes]</td></tr>
+<tr><td>Backend lead</td><td>[Name]</td><td>[Service or database changes]</td></tr>
+<tr><td>Frontend lead</td><td>[Name]</td><td>[Interface changes]</td></tr>
+<tr><td>Documentation and styling</td><td>[Name]</td><td>[Report or design changes]</td></tr></table>
+<h3>AI, templates and borrowed work</h3>
+<p>OpenAI ChatGPT/Codex generated the project-specific implementation, SVG artwork, test suite, report and demonstration notes, and ran the recorded checks. The initial commits represent AI-assisted work. Team review and modifications [describe]. Other tools or borrowed snippets [list source, license and changes, or none].</p>
+<p><small>Base project from <a href="https://github.com/laravel/laravel/tree/12.x">Laravel 12.x</a> (MIT). Dependencies include Inertia, React, Tailwind CSS, Radix Dialog, Framer Motion and Lucide icons. Forecasts adapted from <a href="https://open-meteo.com/">Open-Meteo</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Demo values are synthetic.</small></p>
+</section></html>

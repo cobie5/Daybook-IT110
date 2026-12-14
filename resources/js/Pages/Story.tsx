@@ -71,7 +71,7 @@ export default function Story({ day, saved }: { day: Day; saved: string[] }) {
                         the Agusan
                     </h1>
                     <p className="max-w-[345px] leading-relaxed">
-                        Follow nine hours of weather along the river. Save a
+                        Follow nine forecasts along the river. Save a
                         moment and write your side of the story.
                     </p>
                 </div>

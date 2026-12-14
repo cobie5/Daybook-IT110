@@ -67,9 +67,9 @@ button:disabled {
 }
 .art {
     position: absolute;
-    inset: 0 0 0 26%;
+    inset: 0 0 0 34%;
     z-index: -1;
-    mask-image: linear-gradient(to right, transparent, #000 33%);
+    mask-image: linear-gradient(to right, transparent 4%, #000 32%);
 }
 h1,
 h2 {
@@ -115,7 +115,7 @@ textarea {
 }
 @media (max-width: 850px) {
     .art {
-        left: 36%;
+        left: 42%;
         mask-image: linear-gradient(to right, transparent, #000 42%);
     }
     .hero p {

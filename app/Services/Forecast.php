@@ -26,7 +26,7 @@ class Forecast
         $key = "butuan:v1:$date";
         if (! config('forecast.offline')) {
             $fetch = function () use ($date, $key) {
-                $data = Http::acceptJson()->connectTimeout(2)->timeout(4)
+                $data = Http::acceptJson()->connectTimeout(6)->timeout(9)
                     ->get('https://api.open-meteo.com/v1/forecast', [
                         'latitude' => 8.95, 'longitude' => 125.54, 'timezone' => 'Asia/Manila',
                         'forecast_days' => 1, 'hourly' => 'temperature_2m,precipitation_probability',

@@ -95,3 +95,12 @@ The local bundle records AI-assisted scaffold milestones. Members should make th
     git remote rename origin scaffold
     git remote add origin YOUR_GROUP_REPOSITORY_URL
     git push -u origin main
+
+
+## Group Members and Work Distribution
+
+| Member | Role | Responsibilities |
+|---|---|---|
+| Cobie Brian O. Babor | Responsibility Project Lead / QA Lead , Documentation & Styling Lead | Coordination, functionality testing and quality assurance, Project report, UI design and responsiveness |
+| Franz Jed Abejay | Frontend Technical Lead | React, Inertia.js, TypeScript and interactivity |
+| Jay Christian Ramos | Backend Technical Lead | Laravel, PostgreSQL, API integration and authentication |

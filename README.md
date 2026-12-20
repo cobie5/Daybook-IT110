@@ -12,13 +12,12 @@ Weather requests verify HTTPS using resources/certs/cacert.pem, downloaded from 
 
 ## 1. Core setup on Windows
 
-Use PHP 8.4 CLI, Composer 2, Node.js 22.12+ or 24 with npm, Git and PostgreSQL 17. These instructions assume PowerShell in the folder containing artisan. The first install needs internet. Check php --ini if PHP uses a different configuration from your web server. Enable pdo_pgsql, curl, mbstring, openssl, fileinfo and XML/DOM. Install zip support or an unzip utility.
+Use PHP 8.2 or newer (PHP 8.4 recommended), Composer 2, Node.js 22.12+ or 24 with npm, Git, and PostgreSQL. These instructions assume PowerShell in the folder containing artisan. The first install needs internet. Check php --ini if PHP uses a different configuration from your web server. Enable pdo_pgsql, curl, mbstring, openssl, fileinfo, and XML/DOM. Install zip support or an unzip utility.
 
-The ZIP has a ready source folder and a Git bundle of the same source history. Either open Daybook directly or run the following from its parent to work with the existing main branch and commit history.
+Clone the repository, then enter the project folder.
 
-    git clone Daybook.bundle Daybook-team
-    cd Daybook-team
-    git log --oneline
+    git clone https://github.com/cobie5/Daybook-IT110.git
+    cd Daybook-IT110
 
 In pgAdmin, connect to the local server and open Query Tool on postgres. Execute the two statements separately with auto-commit on. Use new empty databases.
 
@@ -94,11 +93,7 @@ To force an entirely local demo set FORECAST_OFFLINE=true, run php artisan confi
 
 Open docs/report.html in a browser. Edit the bracketed fields in VS Code, keep the two PNG files alongside it, and print on A4 with background graphics enabled and browser headers disabled. Record the team’s actual contributions, repository URL and any additional tools or code. Use the required [Last_Names-Section]_FinalProject.pdf filename and the provided Google Form. Maximum four members. Follow docs/DEMO.md for the ten-minute limit and five-minute Q&A.
 
-The local bundle records AI-assisted scaffold milestones. Members should make their own genuine changes and commits. To publish to a new empty group repository from the bundle clone, rename the local bundle remote, add the real URL, and push main at least one day before presentation.
-
-    git remote rename origin scaffold
-    git remote add origin YOUR_GROUP_REPOSITORY_URL
-    git push -u origin main
+The current source is published in the repository linked in the setup section.
 
 
 ## Group Members and Work Distribution
@@ -108,3 +103,4 @@ The local bundle records AI-assisted scaffold milestones. Members should make th
 | Cobie Brian O. Babor | Responsibility Project Lead / QA Lead , Documentation & Styling Lead | Coordination, functionality testing and quality assurance, Project report, UI design and responsiveness |
 | Franz Jed Abejay | Frontend Technical Lead | React, Inertia.js, TypeScript and interactivity |
 | Jay Christian Ramos | Backend Technical Lead | Laravel, PostgreSQL, API integration and authentication |
+

@@ -20,15 +20,28 @@ class Forecast
             self::HOURS, [24, 26, 29, 32, 33, 30, 28, 27, 25], [15, 10, 20, 30, 55, 75, 45, 30, 20]);
     }
 
-    public function day(): array
+    public static function locationForKey(string $key): string
     {
+        $parts = explode(':', $key);
+        $location = $parts[0] === 'sample' ? (count($parts) > 2 ? $parts[1] : 'butuan') : $parts[0];
+
+        return array_key_exists($location, config('forecast.locations')) ? $location : 'butuan';
+    }
+
+    public function day(string $location = 'butuan'): array
+    {
+        $place = config('forecast.locations.'.$location);
+        if (! $place) {
+            throw new \InvalidArgumentException('Unknown forecast location');
+        }
         $date = now('Asia/Manila')->toDateString();
-        $key = "butuan:v1:$date";
+        $key = "$location:v1:$date";
         if (! config('forecast.offline')) {
-            $fetch = function () use ($date, $key) {
+            $fetch = function () use ($date, $key, $location, $place) {
                 $data = Http::acceptJson()->connectTimeout(6)->timeout(9)
+                    ->withOptions(['verify' => config('forecast.ca_bundle')])
                     ->get('https://api.open-meteo.com/v1/forecast', [
-                        'latitude' => 8.95, 'longitude' => 125.54, 'timezone' => 'Asia/Manila',
+                        'latitude' => $place['latitude'], 'longitude' => $place['longitude'], 'timezone' => 'Asia/Manila',
                         'forecast_days' => 1, 'hourly' => 'temperature_2m,precipitation_probability',
                     ])->throw()->json('hourly');
                 $hours = [];
@@ -39,7 +52,8 @@ class Forecast
                     if (($data['time'][$h] ?? null) !== $time || ! is_numeric($t) || ! is_numeric($p) || $p < 0 || $p > 100 || $t < -90 || $t > 65) {
                         throw new UnexpectedValueException('Incomplete hourly forecast');
                     }
-                    $hours[] = ['key' => 'butuan:'.$time, 'hour' => $h, 'temp' => round($t, 1), 'rain' => (int) $p];
+                    $hours[] = ['key' => $location.':'.$time, 'hour' => $h, 'temp' => round($t, 1), 'rain' => (int) $p,
+                        ...($location !== 'butuan' ? ['city' => $place['name']] : [])];
                 }
                 $day = ['hours' => $hours, 'date' => $date, 'source' => 'Forecast', 'asOf' => now()->format('H:i')];
                 Cache::put($key.':backup', $day, 86400);
@@ -60,6 +74,11 @@ class Forecast
         }
         $seed = DB::table('samples')->where('city', 'butuan')->value('hours');
 
-        return ['hours' => $seed ? json_decode($seed, true) : self::sample(), 'source' => 'Demo data', 'date' => null, 'asOf' => null];
+        $hours = $seed ? json_decode($seed, true) : self::sample();
+        if ($location !== 'butuan') {
+            $hours = array_map(fn ($hour) => [...$hour, 'key' => sprintf('sample:%s:%02d', $location, $hour['hour']), 'city' => $place['name']], $hours);
+        }
+
+        return ['hours' => $hours, 'source' => 'Demo data', 'date' => null, 'asOf' => null];
     }
 }

@@ -80,6 +80,15 @@ h2 {
 h1 {
     font-size: clamp(4rem, 7vw, 6.5rem);
 }
+.hero-landmark h1 { font-size: clamp(3rem, 5.4vw, 5rem); max-width: 650px; }
+.hero-landmark-credit {
+    display: inline-block;
+    margin-top: 1.1rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.03em;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
 h2 {
     font-size: clamp(2.6rem, 4vw, 4rem);
 }
@@ -99,6 +108,124 @@ label {
     display: block;
     font-size: 0.95rem;
 }
+.weather-note {
+    margin-top: 1.5rem;
+    padding: 1.5rem 1.8rem 1rem;
+    background: #f0efe5;
+    border-top: 2px solid #536b5d;
+    border-bottom: 1px solid #d4d7c9;
+}
+.weather-note-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+.weather-note .eyebrow {
+    color: #8d492e;
+    font-size: 0.63rem;
+}
+.weather-place {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0.45rem;
+    color: #334e40;
+}
+.weather-place select {
+    max-width: 100%;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid #a6b0a0;
+    padding: 0.15rem 0.6rem 0.2rem 0;
+    font-family: Georgia, serif;
+    font-size: 1.4rem;
+    cursor: pointer;
+}
+.weather-refresh {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: #536158;
+    font-size: 0.75rem;
+    padding: 0.65rem 0;
+}
+.weather-readings {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 2rem;
+    align-items: center;
+    margin: 1.25rem 0 1.5rem;
+}
+.weather-temperature p {
+    font-family: Georgia, serif;
+    font-size: clamp(3.4rem, 5vw, 4.5rem);
+    letter-spacing: -0.06em;
+    line-height: 1.1;
+    font-variant-numeric: lining-nums tabular-nums;
+}
+.weather-temperature p span {
+    display: inline-block;
+    font-size: 0.45em;
+    vertical-align: top;
+    margin: 0.25em 0 0 0.15em;
+    letter-spacing: -0.03em;
+}
+.weather-temperature > span,
+.weather-details dt {
+    font-size: 0.75rem;
+    color: #58665c;
+}
+.weather-details {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.weather-details > div {
+    border-left: 1px solid #ccd2c3;
+    padding-left: 1.4rem;
+}
+.weather-details dd {
+    font-family: Georgia, serif;
+    font-size: 1.9rem;
+    margin-top: 0.4rem;
+    font-variant-numeric: lining-nums tabular-nums;
+}
+.weather-details dd span {
+    font-family: Arial, sans-serif;
+    font-size: 0.7rem;
+    margin-left: 0.25rem;
+    color: #58665c;
+}
+.weather-note-footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    border-top: 1px solid #ccd2c3;
+    padding-top: 0.8rem;
+    font-size: 0.7rem;
+    color: #58665c;
+}
+.weather-note-footer details { max-width: 25rem; }
+.weather-note-footer summary { cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.weather-note-footer details p { margin-top: 0.5rem; line-height: 1.6; }
+.weather-empty { margin-top: 1.5rem; font-size: 0.9rem; line-height: 1.6; }
+.forecast-comparison {
+    border-top: 1px solid #deded3;
+    padding-top: 0.8rem;
+    margin: -0.35rem 0 1.2rem;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: #58665c;
+}
+@media (max-width: 600px) {
+    .weather-note { padding: 1.2rem 1rem 0.9rem; }
+    .weather-place select { font-size: 1.2rem; }
+    .weather-readings { grid-template-columns: 1fr; gap: 1.5rem; }
+    .weather-details > div { padding-left: 0.8rem; }
+    .weather-details > div:first-child { border-left: 0; padding-left: 0; }
+    .weather-details dd { font-size: 1.6rem; }
+}
 input,
 textarea {
     display: block;
@@ -112,6 +239,85 @@ textarea {
 [role="alert"] {
     color: #a02a1b;
     font-size: 0.9rem;
+}
+.account-shell {
+    border: 1px solid #e4dfd3;
+    box-shadow: 0 16px 45px rgb(35 47 41 / 6%);
+}
+.account-form label {
+    color: #394a42;
+    font-weight: 600;
+}
+.account-form input {
+    background: #fffefb;
+    border-color: #b9c1b7;
+}
+.account-form input:focus {
+    border-color: #846a42;
+}
+.password-toggle {
+    color: #295a4d;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: #f4f3ea;
+}
+.password-toggle:hover,
+.password-toggle[aria-pressed="true"] {
+    background: #e8eee8;
+    border-color: #c8d6ca;
+    opacity: 1;
+}
+.password-guide {
+    --guide-color: #aa6542;
+    margin-top: 0.75rem;
+    padding: 0.85rem 0 0;
+    border-top: 1px solid #deded3;
+    font-size: 0.82rem;
+    color: #536158;
+}
+.password-guide--medium {
+    --guide-color: #9a741f;
+}
+.password-guide--strong {
+    --guide-color: #356c55;
+}
+.password-guide-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.55rem;
+}
+.password-guide-heading span {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+}
+.password-guide-heading strong {
+    color: var(--guide-color);
+    font-family: Georgia, serif;
+    font-size: 1.1rem;
+    font-weight: normal;
+}
+.password-guide-marks {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.35rem;
+    margin-bottom: 0.55rem;
+}
+.password-guide-marks span {
+    height: 3px;
+    background: #e3e3d9;
+}
+.password-guide-marks .is-active {
+    background: var(--guide-color);
+}
+.password-hint {
+    color: #647167;
+    font-size: 0.82rem;
 }
 @media (max-width: 850px) {
     .art {

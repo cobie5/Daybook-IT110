@@ -54,6 +54,7 @@ export default function Editor({
                         {title}
                     </Dialog.Title>
                     <Dialog.Description className="my-4">
+                        {hour.city ?? 'Butuan City'} ·{' '}
                         {clock(hour.hour)} · {hour.temp}°C · {hour.rain}% chance
                         of rain
                     </Dialog.Description>

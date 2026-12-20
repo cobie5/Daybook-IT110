@@ -72,6 +72,24 @@ class DaybookTest extends TestCase
             'temperature_2m' => array_fill(0, 24, $temp), 'precipitation_probability' => array_fill(0, 24, 25)]];
     }
 
+    public function test_selected_city_forecast_and_journal_snapshot(): void
+    {
+        config(['forecast.offline' => false, 'cache.default' => 'array']);
+        Http::fake(fn ($request) => Http::response($this->payload($request['latitude'] == 14.60 ? 31 : 28)));
+        $this->actingAs(User::factory()->create());
+        $this->get('/?location=manila')->assertInertia(fn (Page $p) => $p
+            ->where('location', 'manila')->where('day.hours.0.temp', 31)
+            ->where('day.hours.0.city', 'Manila'));
+        $key = 'manila:'.now('Asia/Manila')->toDateString().'T06:00';
+        $this->post('/journal', ['hour_key' => $key, 'note' => 'A morning in Manila'])->assertSessionHasNoErrors();
+        $this->get('/journal')->assertInertia(fn (Page $p) => $p
+            ->where('entries.data.0.snapshot.city', 'Manila')
+            ->where('entries.data.0.snapshot.temp', 31)
+            ->where('entries.data.0.state', 'Forecast'));
+        $this->get('/?location=butuan')->assertInertia(fn (Page $p) => $p->where('day.hours.0.temp', 28)->has('saved', 0));
+        $this->get('/?location=unknown')->assertStatus(422);
+    }
+
     public function test_cache_revision_rate_limit_and_archive(): void
     {
         $this->travelTo(now()->startOfDay()->addHours(7));
@@ -92,10 +110,10 @@ class DaybookTest extends TestCase
     public function test_invalid_json_and_unreachable_service(): void
     {
         config(['forecast.offline' => false]);
-        Http::fake(['*' => Http::sequence()->push('bad')->pushFailedConnection()]);
+        Http::fake(['*' => Http::sequence()->push('bad')->pushFailedConnection()->pushFailedConnection()->pushFailedConnection()]);
         $this->get('/')->assertInertia(fn (Page $p) => $p->where('day.source', 'Demo data')->has('day.hours', 9));
         $this->travel(2)->minutes();
         $this->get('/')->assertInertia(fn (Page $p) => $p->where('day.source', 'Demo data'));
-        Http::assertSentCount(2);
+        Http::assertSentCount(4);
     }
 }

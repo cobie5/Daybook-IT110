@@ -35,9 +35,9 @@ export default function Journal({ entries }: { entries: Entries }) {
                     return (
                         <article className="panel" key={entry.id}>
                             <p className="eyebrow">
-                                {h.key.startsWith("sample")
+                                {h.city ?? 'Butuan City'} · {h.key.startsWith("sample")
                                     ? "Demo"
-                                    : h.key.slice(7, 17)}{" "}
+                                    : h.key.split(':')[1].slice(0, 10)}{" "}
                                 · {clock(h.hour)}
                             </p>
                             <p className="my-3 text-xl">

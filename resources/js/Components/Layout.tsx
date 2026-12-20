@@ -1,5 +1,5 @@
 import { Head, Link, usePage, router } from "@inertiajs/react";
-import { BookOpen, Sunset, LogOut } from "lucide-react";
+import { BookOpen, LogOut } from "lucide-react";
 import type { Shared } from "../types";
 export default function Layout({
     title,
@@ -17,7 +17,7 @@ export default function Layout({
                     href="/"
                     className="flex items-center gap-2 font-serif text-3xl tracking-tight"
                 >
-                    <Sunset size={32} color="#ae492d" />
+                    <img src="/daybook-mark.svg" alt="" width="36" height="36" className="rounded-lg" />
                     Daybook
                 </Link>
                 <nav className="flex gap-4 sm:gap-7 items-center text-sm font-medium">

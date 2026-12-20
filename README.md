@@ -4,6 +4,10 @@ IT 110 · Web Systems and Technologies · Butuan City, Philippines
 
 A public illustrated journey through nine forecasts, paired with a private journal. The three chapters follow local time from the first boat to the last crossing. Select a chapter, compare temperature and rain probability, then sign in to write about an hour.
 
+The story also shows a separate "Conditions now" panel with temperature, humidity, precipitation and wind from Open-Meteo's current model data. Select Butuan, Manila, Cebu, Davao or Surigao in the city selector. Both current conditions and all nine hourly forecasts follow that selection, with city-specific caches and journal snapshots. Each forecast card compares its temperature with the current reading; past hours are labeled earlier forecasts and demo values are excluded from comparisons. The panel checks every minute while visible, offers a Refresh button, and uses a separate five-minute cache for each city. Times are in Manila time. These are model estimates, not station measurements. When offline or unavailable, the panel says so; it never substitutes demo values for current conditions.
+
+Weather requests verify HTTPS using resources/certs/cacert.pem, downloaded from https://curl.se/ca/cacert.pem (Mozilla CA bundle). Keep this bundle updated from that official source. Set WEATHER_CA_BUNDLE to a trusted local bundle path if your environment requires a different certificate authority bundle.
+
 ![Desktop demo](docs/desktop.png)
 
 ## 1. Core setup on Windows

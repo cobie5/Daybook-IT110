@@ -2,7 +2,14 @@ export type Shared = {
     user: null | { name: string; id: number };
     notice?: string;
 };
-export type Hour = { key: string; hour: number; temp: number; rain: number };
+export type Hour = { key: string; hour: number; temp: number; rain: number; city?: string };
+export type CurrentConditions = {
+    time: string;
+    temp: number;
+    humidity: number;
+    precipitation: number;
+    wind: number;
+};
 export type Day = {
     hours: Hour[];
     date: string | null;

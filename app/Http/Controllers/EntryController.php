@@ -15,9 +15,11 @@ class EntryController extends Controller
     public function index(Request $request, Forecast $forecast)
     {
         $entries = $request->user()->entries()->latest('id')->simplePaginate(6);
-        $day = $forecast->day();
-        $current = collect($day['hours'])->keyBy('key');
-        $entries->through(function (Entry $entry) use ($current, $day) {
+        $days = [];
+        $entries->through(function (Entry $entry) use (&$days, $forecast) {
+            $location = Forecast::locationForKey($entry->hour_key);
+            $day = $days[$location] ??= $forecast->day($location);
+            $current = collect($day['hours'])->keyBy('key');
             $hour = $current->get($entry->hour_key);
             $state = match (true) {
                 ! $hour => 'Archived snapshot',
@@ -33,7 +35,8 @@ class EntryController extends Controller
 
     public function store(EntryRequest $request, Forecast $forecast)
     {
-        $hour = collect($forecast->day()['hours'])->firstWhere('key', '===', $request->validated('hour_key'));
+        $location = Forecast::locationForKey($request->validated('hour_key'));
+        $hour = collect($forecast->day($location)['hours'])->firstWhere('key', '===', $request->validated('hour_key'));
         if (! $hour) {
             throw ValidationException::withMessages(['hour_key' => 'This hour is unavailable. Refresh the story and select another hour.']);
         }
